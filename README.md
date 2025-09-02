@@ -54,7 +54,7 @@ bower install object-path --save
 ### Typescript typings
 
 ```
-typings install --save dt~object-path
+npm install --save-dev @types/object-path
 ```
 
 ## Usage
