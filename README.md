@@ -6,12 +6,12 @@ object-path
 Access deep properties using a path
 
 [![NPM version](https://badge.fury.io/js/object-path.png)](http://badge.fury.io/js/object-path)
-[![Build Status](https://travis-ci.org/mariocasciaro/object-path.png)](https://travis-ci.org/mariocasciaro/object-path)
-[![Coverage Status](https://coveralls.io/repos/mariocasciaro/object-path/badge.png)](https://coveralls.io/r/mariocasciaro/object-path)
-[![devDependency Status](https://david-dm.org/mariocasciaro/object-path/dev-status.svg)](https://david-dm.org/mariocasciaro/object-path#info=devDependencies)
+[![CI](https://github.com/mariocasciaro/object-path/actions/workflows/ci.yml/badge.svg)](https://github.com/mariocasciaro/object-path/actions/workflows/ci.yml)
 ![Downloads](http://img.shields.io/npm/dm/object-path.svg)
 
 ## Changelog
+### 0.12.0
+* **Resurrection release.** Rewritten in TypeScript with first-party type definitions, dual CommonJS/ESM package (`exports` map), and a UMD build for browsers/AMD. **No behavior changes**: every exported function was differentially tested against 0.11.8 with fast-check (see the pull request for the certificate). Dev tooling replaced (mocha/nyc/coveralls/Travis removed in favor of Node's test runner and GitHub Actions); `npm audit` went from 32 advisories to 0.
 
 ### 0.11.8
 
