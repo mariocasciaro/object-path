@@ -274,6 +274,24 @@ describe('set', function () {
     expect(obj[0]).to.be.equal('foo')
   })
 
+  it('[security] should not replace the prototype of the object in default mode', function () {
+    var paths = ['__proto__', ['__proto__'], [['__proto__']]]
+    paths.forEach(function (path) {
+      var obj = {}
+      objectPath.set(obj, path, {injected: 'this is bad'})
+      expect(Object.getPrototypeOf(obj)).to.be.equal(Object.prototype)
+      expect(obj.injected).to.be.undefined
+    })
+
+    paths = ['__proto__.injected', ['__proto__', 'injected'], [['__proto__'], 'injected']]
+    paths.forEach(function (path) {
+      var obj = {}
+      objectPath.set(obj, path, 'this is bad')
+      expect(Object.getPrototypeOf(obj)).to.be.equal(Object.prototype)
+      expect(obj.injected).to.be.undefined
+    })
+  })
+
   it('[security] should not set magic properties in default mode', function () {
     objectPath.set({}, '__proto__.injected', 'this is bad')
     expect(Object.prototype.injected).to.be.undefined

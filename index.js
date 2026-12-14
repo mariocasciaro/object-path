@@ -120,6 +120,11 @@
       }
     }
 
+    // Assigning to an inherited `__proto__` replaces the prototype of the object
+    function isInheritedProto (obj, prop) {
+      return String(prop) === '__proto__' && !hasOwnProperty(obj, '__proto__')
+    }
+
     function set (obj, path, value, doNotReplace) {
       if (typeof path === 'number') {
         path = [path]
@@ -132,6 +137,9 @@
       }
       var currentPath = path[0]
       var currentValue = getShallowPropertySafely(obj, currentPath)
+      if (isInheritedProto(obj, currentPath)) {
+        return void 0
+      }
       if (path.length === 1) {
         if (currentValue === void 0 || !doNotReplace) {
           obj[currentPath] = value
